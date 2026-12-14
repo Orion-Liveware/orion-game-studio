@@ -1,0 +1,5 @@
+<svg width="20px" height="20px" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+    <title>sprite-library</title>
+    <path d="M9.00 3.00 L11.12 8.09 L16.61 8.53 L12.42 12.11 L13.70 17.47 L9.00 14.60 L4.30 17.47 L5.58 12.11 L1.39 8.53 L6.88 8.09 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M17 0.75 V5.25 M14.75 3 H19.25" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
