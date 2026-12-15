@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import React, {Fragment, useEffect} from 'react';
+import React, {Fragment, useCallback, useEffect, useState} from 'react';
+import ReactDOM from 'react-dom';
 import classNames from 'classnames';
 import {FormattedMessage, defineMessages, useIntl} from 'react-intl';
 import Draggable from 'react-draggable';
@@ -219,20 +220,39 @@ VideoStep.propTypes = {
     video: PropTypes.string.isRequired
 };
 
-const ImageStep = ({title, image}) => (<Fragment>
-    <div className={styles.stepTitle}>
-        {title}
-    </div>
-    <div className={styles.stepImageContainer}>
-        <img
-            className={styles.stepImage}
-            draggable={false}
-            key={image} /* Use src as key to prevent hanging around on slow connections */
-            src={image}
-        />
-    </div>
-</Fragment>
-);
+const ImageStep = ({title, image}) => {
+    // Block pictures can be tall, so a click shows the picture full size
+    const [zoomed, setZoomed] = useState(false);
+    const zoomIn = useCallback(() => setZoomed(true), []);
+    const zoomOut = useCallback(() => setZoomed(false), []);
+    return (<Fragment>
+        <div className={styles.stepTitle}>
+            {title}
+        </div>
+        <div className={styles.stepImageContainer}>
+            <img
+                className={classNames(styles.stepImage, styles.zoomable)}
+                draggable={false}
+                key={image} /* Use src as key to prevent hanging around on slow connections */
+                src={image}
+                onClick={zoomIn}
+            />
+        </div>
+        {zoomed ? ReactDOM.createPortal(
+            <div
+                className={styles.zoomOverlay}
+                onClick={zoomOut}
+            >
+                <img
+                    className={styles.zoomImage}
+                    draggable={false}
+                    src={image}
+                />
+            </div>,
+            document.body
+        ) : null}
+    </Fragment>);
+};
 
 ImageStep.propTypes = {
     image: PropTypes.string.isRequired,
@@ -463,11 +483,11 @@ const Cards = props => {
         // initialize positions
         x = isRtl ? (-190 - wideCardWidth - cardHorizontalDragOffset) : 292;
         x += cardHorizontalDragOffset;
-        // The tallest cards are about 320px high, and the default position is pinned
+        // Lesson cards are about 440px high, and the default position is pinned
         // to near the bottom of the blocks palette to allow room to work above.
-        const tallCardHeight = 320;
-        const bottomMargin = 60; // To avoid overlapping the backpack region
-        y = window.innerHeight - tallCardHeight - bottomMargin - menuBarHeight;
+        const tallCardHeight = 440;
+        const bottomMargin = 16;
+        y = Math.max(0, window.innerHeight - tallCardHeight - bottomMargin - menuBarHeight);
     }
 
     const steps = content[activeDeckId].steps;

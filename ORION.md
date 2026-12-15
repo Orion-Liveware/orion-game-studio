@@ -11,7 +11,9 @@ Licensed under the GNU AGPL v3 (scratch-blocks: Apache-2.0), like the code it is
 - Renamed to Orion Game Studio everywhere the editor names itself; new logo, favicon and menu-bar color.
 - New default sprite (an original star character) in place of the Scratch Cat.
 - Scratch Cat, Gobo, Pico, Nano, Giga and Tera removed from the sprite and costume libraries.
-- Tutorials button removed (the videos feature Scratch's characters).
+- Scratch's tutorials replaced by three original lessons (Star Catcher, Maze Escape, Sky Jumper) for ages 8–10 in English
+  and Spanish, under a Lessons button. Each loads a starter project, shows step cards with block pictures, and keeps
+  the kid's place and project in the browser. Source and generators in `orion-lessons/`.
 - No accounts, sharing, community or backpack: projects save to and load from the user's computer.
 - About page at `packages/scratch-gui/static/about.html` with credits, license and source link.
 - micro:bit firmware is not bundled (the download host is not reachable from the build).

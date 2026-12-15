@@ -5,7 +5,6 @@ import {injectIntl, defineMessages} from 'react-intl';
 import intlShape from '../lib/intlShape.js';
 
 import decksLibraryContent from '../lib/libraries/decks/index.jsx';
-import tutorialTags from '../lib/libraries/tutorial-tags';
 
 import {selectAnalyticsEventHandler} from '../lib/analytics';
 import {PLATFORM} from '../lib/platform.js';
@@ -13,6 +12,10 @@ import {PLATFORM} from '../lib/platform.js';
 import LibraryComponent from '../components/library/library.jsx';
 
 import {connect} from 'react-redux';
+import VM from '@scratch/scratch-vm';
+
+import {loadStarter} from '../lib/orion-lessons';
+import {isSpanish} from '../lib/libraries/decks/orion/lesson-text.jsx';
 
 import {
     closeTipsLibrary
@@ -62,7 +65,17 @@ class TipsLibrary extends React.PureComponent {
         if (this.props.onTutorialSelect) {
             this.props.onTutorialSelect();
         }
-        this.props.onActivateDeck(item.id);
+        const deck = decksLibraryContent[item.id];
+        if (!deck.starter) {
+            this.props.onActivateDeck(item.id);
+            return;
+        }
+        // A lesson starts from its own sprites and backdrops, which replace the project on screen
+        if (this.props.projectChanged && !window.confirm(isSpanish(this.props.locale) ? // eslint-disable-line no-alert
+            'Esta lección empieza un proyecto nuevo y reemplaza el que tienes abierto. ¿Seguimos?' :
+            'This lesson starts a new project and replaces the one you have open. Go ahead?')) return;
+        loadStarter(this.props.vm, item.id, this.props.locale)
+            .then(() => this.props.onActivateDeck(item.id));
     }
     render () {
         const decksLibraryThumbnailData = Object.keys(decksLibraryContent)
@@ -107,15 +120,14 @@ class TipsLibrary extends React.PureComponent {
         if (!this.props.visible) return null;
         return (
             <LibraryComponent
-                filterable
                 data={decksLibraryThumbnailData}
+                filterable={false}
                 id="tipsLibrary"
-                tags={tutorialTags}
-                title={this.props.intl.formatMessage(messages.tipsLibraryTitle)}
+                title={isSpanish(this.props.locale) ? 'Elige una lección: haz un juego paso a paso' :
+                    'Choose a lesson: build a game step by step'}
                 visible={this.props.visible}
                 onItemSelected={this.handleItemSelect}
                 onRequestClose={this.props.onRequestClose}
-                withCategories
             />
         );
     }
@@ -130,13 +142,19 @@ TipsLibrary.propTypes = {
     projectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     platform: PropTypes.oneOf(Object.keys(PLATFORM)),
     visible: PropTypes.bool,
-    hideTutorialProjects: PropTypes.bool
+    hideTutorialProjects: PropTypes.bool,
+    locale: PropTypes.string,
+    projectChanged: PropTypes.bool,
+    vm: PropTypes.instanceOf(VM)
 };
 
 const mapStateToProps = state => ({
     visible: state.scratchGui.modals.tipsLibrary,
     projectId: state.scratchGui.projectState.projectId,
     platform: state.scratchGui.platform.platform,
+    locale: state.locales.locale,
+    projectChanged: state.scratchGui.projectChanged,
+    vm: state.scratchGui.vm,
     onAnalyticsEvent: selectAnalyticsEventHandler(state)
 });
 
