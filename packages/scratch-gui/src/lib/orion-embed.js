@@ -8,8 +8,8 @@
  * @returns {boolean} whether that page may use the bridge
  */
 const isAllowedOrigin = origin =>
-    origin === 'https://learn.orionliveware.com' ||
-    /^https:\/\/([a-z0-9-]+\.)?orion-learn\.pages\.dev$/.test(origin) ||
+    origin === 'https://videogames.orionliveware.com' ||
+    /^https:\/\/([a-z0-9-]+\.)?orion-learn-to-make-video-games\.pages\.dev$/.test(origin) ||
     /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 
 const isEmbedded = () => {

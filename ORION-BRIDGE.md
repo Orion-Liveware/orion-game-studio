@@ -8,7 +8,7 @@ Orion's lesson tool shows the editor in an iframe and drives it with `postMessag
 - Load the editor with `?embed=1` (add `&locale=es` for Spanish), for example
   `https://games.orionliveware.com/?embed=1`. In embed mode the editor's own Lessons button and lesson keeper are
   off: the tool owns the lessons.
-- Only pages from these origins can use it: `https://learn.orionliveware.com`, `https://orion-learn.pages.dev`
+- Only pages from these origins can use it: `https://videogames.orionliveware.com`, `https://orion-learn-to-make-video-games.pages.dev`
   and its preview subdomains, and `http://localhost` / `http://127.0.0.1` on any port. Change the list in
   `packages/scratch-gui/src/lib/orion-embed.js`.
 
