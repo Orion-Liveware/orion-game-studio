@@ -228,11 +228,25 @@
 }
 
 @media only screen and (max-width: 1024px) {
-    .tutorials-label, .collapsible-label, .debug-label{
+    .collapsible-label, .debug-label{
         display: none;
     }
 
     .help-icon {
         margin-right: 0;
     }
+}
+
+/* Lessons are the main way into Orion Game Studio, so the button stands out and keeps its label on small screens */
+:global(.tutorials-button) {
+    background-color: #ff7a59;
+    border-radius: 999px;
+    padding: 0 0.9rem;
+    margin: 0 0.25rem;
+    height: 2.25rem;
+    align-self: center;
+}
+
+:global(.tutorials-button):hover {
+    background-color: #ff8f73;
 }
