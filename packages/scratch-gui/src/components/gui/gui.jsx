@@ -28,6 +28,8 @@ import WebGlModal from '../../containers/webgl-modal.jsx';
 import TipsLibrary from '../../containers/tips-library.jsx';
 import Cards from '../../containers/cards.jsx';
 import LessonKeeper from '../../containers/lesson-keeper.jsx';
+import OrionBridge from '../../containers/orion-bridge.jsx';
+import {isEmbedded} from '../../lib/orion-embed';
 import Alerts from '../../containers/alerts.jsx';
 import DragLayer from '../../containers/drag-layer.jsx';
 import ConnectionModal from '../../containers/connection-modal.jsx';
@@ -306,7 +308,7 @@ const GUIComponent = props => {
                             onTutorialSelect={onTutorialSelect}
                         />
                     ) : null}
-                    <LessonKeeper />
+                    {isEmbedded() ? <OrionBridge /> : <LessonKeeper />}
                     {cardsVisible ? (
                         <Cards />
                     ) : null}

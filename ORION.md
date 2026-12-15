@@ -18,6 +18,9 @@ Licensed under the GNU AGPL v3 (scratch-blocks: Apache-2.0), like the code it is
 - About page at `packages/scratch-gui/static/about.html` with credits, license and source link.
 - micro:bit firmware is not bundled (the download host is not reachable from the build).
 
+- A bridge for Orion's separate lesson tool: with `?embed=1`, the editor talks to an allowed parent page over
+  postMessage and its own Lessons button steps aside. See `ORION-BRIDGE.md`.
+
 ## Build and deploy
 
 ```sh

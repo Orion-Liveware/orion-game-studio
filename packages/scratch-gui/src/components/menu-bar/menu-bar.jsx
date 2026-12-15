@@ -29,6 +29,7 @@ import EditMenu from './edit-menu.jsx';
 import ModeMenu from './mode-menu.jsx';
 import AboutMenu from './about-menu.jsx';
 import LessonText from '../../lib/libraries/decks/orion/lesson-text.jsx';
+import {isEmbedded} from '../../lib/orion-embed';
 
 import {openTipsLibrary, openDebugModal} from '../../reducers/modals';
 import {setPlayer} from '../../reducers/mode';
@@ -481,7 +482,7 @@ class MenuBar extends React.Component {
                     </div>
                     <Divider className={classNames(styles.divider)} />
                     <div className={styles.fileGroup}>
-                        <button
+                        {isEmbedded() ? null : <button
                             aria-label={this.props.intl.formatMessage(ariaMessages.tutorials)}
                             className={
                                 classNames(styles.menuBarItem, styles.noOffset, styles.hoverable, 'tutorials-button')
@@ -498,7 +499,7 @@ class MenuBar extends React.Component {
                                     es="Lecciones"
                                 />
                             </span>
-                        </button>
+                        </button>}
                         <button
                             aria-label={this.props.intl.formatMessage(ariaMessages.debug)}
                             className={classNames(styles.menuBarItem, styles.noOffset, styles.hoverable)}
